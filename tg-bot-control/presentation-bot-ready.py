@@ -85,7 +85,7 @@ def _preset_frames(name, text=""):
     return [text or "…"]
 
 
-def play_animation(chat_id, frames, delay=0.7, final=None, reply_markup=None,
+def play_animation(chat_id, frames, delay=0.2, final=None, reply_markup=None,
                    message_id=None, loops=1, pack=None, mono=False, text="", user="", **kw):
     """В BotControl вызов читает импорт; здесь — рабочая реализация."""
     who = user or "друг"
@@ -352,7 +352,7 @@ def links_menu():
 # ---------- команды ----------
 @bot.message_handler(commands=["start"])
 def cmd_start(msg):
-    play_animation(msg.chat.id, INTRO_FRAMES, 0.8,
+    play_animation(msg.chat.id, INTRO_FRAMES, 0.2,
                    "👋 Привет, {user}! Это BotControl v2.2.0 — Telegram-боты прямо с телефона "
                    "(и настольная версия Windows 0.7.0).\n\n"
                    "Этот бот — живая презентация: всё настроено в конструкторе без VPS. "
@@ -484,28 +484,28 @@ def cmd_markdown(msg):
 
 @bot.message_handler(commands=["progress"])
 def cmd_progress(msg):
-    play_animation(msg.chat.id, "progress", 0.6, "✅ Готово! Так выглядит прогресс-бар.", text="Загрузка")
+    play_animation(msg.chat.id, "progress", 0.2, "✅ Готово! Так выглядит прогресс-бар.", text="Загрузка")
 
 
 @bot.message_handler(commands=["spinner"])
 def cmd_spinner(msg):
-    play_animation(msg.chat.id, "spinner", 0.6, "✅ Данные получены.", text="Связываюсь с сервером", loops=2)
+    play_animation(msg.chat.id, "spinner", 0.2, "✅ Данные получены.", text="Связываюсь с сервером", loops=2)
 
 
 @bot.message_handler(commands=["matrix"])
 def cmd_matrix(msg):
-    play_animation(msg.chat.id, "matrix", 0.6, "Wake up, {user}… BotControl имеет тебя 🐇",
+    play_animation(msg.chat.id, "matrix", 0.2, "Wake up, {user}… BotControl имеет тебя 🐇",
                    text="WAKE UP", user=msg.from_user.first_name or "друг")
 
 
 @bot.message_handler(commands=["slot"])
 def cmd_slot(msg):
-    play_animation(msg.chat.id, "slot", 0.5, pack=FORTUNES)
+    play_animation(msg.chat.id, "slot", 0.2, pack=FORTUNES)
 
 
 @bot.message_handler(commands=["typewriter"])
 def cmd_typewriter(msg):
-    play_animation(msg.chat.id, "typewriter", 0.5, "BotControl v2.2.0: твой бот живёт в телефоне. ✍️",
+    play_animation(msg.chat.id, "typewriter", 0.2, "BotControl v2.2.0: твой бот живёт в телефоне. ✍️",
                    text="BotControl v2.2.0: твой бот живёт в телефоне.")
 
 
@@ -540,7 +540,7 @@ def btn_tour(msg):
 
 @bot.message_handler(func=lambda m: m.text == "🎰 Слот удачи")
 def btn_slot(msg):
-    play_animation(msg.chat.id, "slot", 0.5, pack=FORTUNES)
+    play_animation(msg.chat.id, "slot", 0.2, pack=FORTUNES)
 
 
 @bot.message_handler(func=lambda m: m.text == "📊 Опрос")
@@ -585,21 +585,21 @@ def on_callback(call):
     chat_id = call.message.chat.id
     mid = call.message.message_id
     if call.data == "p_home":
-        play_animation(chat_id, SLIDE_COVER, 0.5, message_id=mid, reply_markup=main_menu())
+        play_animation(chat_id, SLIDE_COVER, 0.2, message_id=mid, reply_markup=main_menu())
     elif call.data == "p_rules":
-        play_animation(chat_id, SLIDE_RULES, 0.5, message_id=mid, reply_markup=main_menu())
+        play_animation(chat_id, SLIDE_RULES, 0.2, message_id=mid, reply_markup=main_menu())
     elif call.data == "p_anim":
-        play_animation(chat_id, SLIDE_ANIM, 0.5, message_id=mid, reply_markup=main_menu())
+        play_animation(chat_id, SLIDE_ANIM, 0.2, message_id=mid, reply_markup=main_menu())
     elif call.data == "p_schedule":
-        play_animation(chat_id, SLIDE_SCHEDULE, 0.5, message_id=mid, reply_markup=main_menu())
+        play_animation(chat_id, SLIDE_SCHEDULE, 0.2, message_id=mid, reply_markup=main_menu())
     elif call.data == "p_import":
-        play_animation(chat_id, SLIDE_IMPORT, 0.5, message_id=mid, reply_markup=main_menu())
+        play_animation(chat_id, SLIDE_IMPORT, 0.2, message_id=mid, reply_markup=main_menu())
     elif call.data == "p_ai":
-        play_animation(chat_id, SLIDE_AI, 0.5, message_id=mid, reply_markup=main_menu())
+        play_animation(chat_id, SLIDE_AI, 0.2, message_id=mid, reply_markup=main_menu())
     elif call.data == "p_listings":
-        play_animation(chat_id, SLIDE_LISTINGS, 0.5, message_id=mid, reply_markup=main_menu())
+        play_animation(chat_id, SLIDE_LISTINGS, 0.2, message_id=mid, reply_markup=main_menu())
     elif call.data == "p_howto":
-        play_animation(chat_id, SLIDE_HOWTO, 0.5, message_id=mid, reply_markup=main_menu())
+        play_animation(chat_id, SLIDE_HOWTO, 0.2, message_id=mid, reply_markup=main_menu())
     elif call.data == "p_tour":
         bot.answer_callback_query(call.id, "▶️ Автотур: 8 слайдов")
         play_animation(chat_id, TOUR_FRAMES, 3.0,
@@ -677,7 +677,7 @@ def on_callback(call):
                     reply_markup=deep_demo_menu())
     elif call.data == "f_slot":
         bot.answer_callback_query(call.id, "Крутим!")
-        play_animation(chat_id, "slot", 0.5, pack=FORTUNES)
+        play_animation(chat_id, "slot", 0.2, pack=FORTUNES)
 
 
 if __name__ == "__main__":

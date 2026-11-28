@@ -8,7 +8,7 @@ PRESETS = ('spinner', 'progress', 'dots', 'countdown', 'typewriter', 'matrix', '
 def validate_animation(a):
     if not isinstance(a, dict) or a.get('preset') not in PRESETS:
         raise ValueError('Неизвестный шаблон анимации.')
-    for key, default, low, high in [('interval', 700, 500, 3000), ('loops', 1, 1, 10), ('count', 5, 1, 30)]:
+    for key, default, low, high in [('interval', 200, 200, 3000), ('loops', 1, 1, 10), ('count', 5, 1, 30)]:
         v = a.get(key, default)
         if type(v) is not int or not low <= v <= high:
             raise ValueError('Недопустимый параметр анимации: ' + key)

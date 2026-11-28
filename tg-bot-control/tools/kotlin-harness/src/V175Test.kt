@@ -132,7 +132,7 @@ fun main() {
         tp.warnings.any { it.contains("Кнопка клавиатуры") && it.contains("32") })
     vcheck("I-5: inline label > 64 и menu > 12", tp.warnings.any { it.contains("64") } &&
         tp.warnings.any { it.contains("кнопок 13") })
-    vcheck("I-5: анимация delay / loops / MAX_FRAMES", tp.warnings.any { it.contains("0.5–3.0") } &&
+    vcheck("I-5: анимация delay / loops / MAX_FRAMES", tp.warnings.any { it.contains("0.2–3.0") } &&
         tp.warnings.any { it.contains("1–10") } && tp.warnings.any { it.contains("60") })
     vcheck("I-5: set_my_commands обрезан до 20 + warning", tp.menuCommands.size == 20 &&
         tp.warnings.any { it.contains("20") })

@@ -4,8 +4,8 @@ const THEME_KEY = 'botcontrol-theme';
 const PRESETS = {spinner:'⠋ Спиннер',progress:'▰ Прогресс-бар',dots:'… Точки',countdown:'⏳ Отсчёт',typewriter:'⌨ Печатная машинка',matrix:'🟩 Матрица',slot:'🎰 Слот-машина',moon:'🌕 Фазы луны',clock:'🕐 Часы',heart:'❤️ Сердце',custom:'🎞 Свои кадры'};
 const DICE_EMOJIS = ['🎲','🎯','🏀','⚽','🎳','🎰'];
 const MEDIA_TYPES = {photo:'Фото',sticker:'Стикер',animation:'GIF / Анимация',document:'Документ',video:'Видео',voice:'Голосовое',audio:'Аудио'};
-const newAnim = () => ({preset:'spinner',text:'Загрузка',interval:700,loops:1,count:5,final:'',frames:''});
-function validAnim(a) { return a && typeof a === 'object' && Object.hasOwn(PRESETS,a.preset) && ['text','final','frames'].every(k=>typeof a[k] === 'string' && a[k].length <= 20000) && [['interval',500,3000],['loops',1,10],['count',1,30]].every(([k,min,max])=>Number.isInteger(a[k]) && a[k]>=min && a[k]<=max); }
+const newAnim = () => ({preset:'spinner',text:'Загрузка',interval:200,loops:1,count:5,final:'',frames:''});
+function validAnim(a) { return a && typeof a === 'object' && Object.hasOwn(PRESETS,a.preset) && ['text','final','frames'].every(k=>typeof a[k] === 'string' && a[k].length <= 20000) && [['interval',200,3000],['loops',1,10],['count',1,30]].every(([k,min,max])=>Number.isInteger(a[k]) && a[k]>=min && a[k]<=max); }
 function download(data,name){const blob=new Blob([typeof data === 'string' ? data : JSON.stringify(data,null,2)],{type: typeof data === 'string' ? 'text/plain;charset=utf-8' : 'application/json'});const url=URL.createObjectURL(blob),a=element('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 
 const $ = id => document.getElementById(id);
@@ -125,7 +125,7 @@ function render() {
       const a=s.animation, presetLabel=element('label','','Шаблон из Android'),preset=element('select'); Object.entries(PRESETS).forEach(([value,title])=>{const opt=element('option','',title);opt.value=value;preset.appendChild(opt);});preset.value=a.preset;preset.onchange=()=>{a.preset=preset.value;save();render();};presetLabel.appendChild(preset);card.appendChild(presetLabel);
       card.appendChild(field('Подпись ({user} — имя пользователя)',a.text,'Текст',v=>{a.text=v;save();}));
       if(a.preset==='custom'){const label=element('label','','Кадры: разделяйте строкой ---'),frames=element('textarea');frames.value=a.frames;frames.placeholder='Первый кадр\n---\nВторой кадр';frames.oninput=()=>{a.frames=frames.value;save();};label.appendChild(frames);card.appendChild(label);}
-      const numbers=element('div','row');[['interval','Пауза, мс (500–3000)',500,3000],['loops','Повторы (1–10)',1,10],['count','Отсчёт (1–30)',1,30]].forEach(([key,title,min,max])=>{const l=element('label','',title),input=element('input');input.type='number';input.min=min;input.max=max;input.value=a[key];input.onchange=()=>{a[key]=Math.min(max,Math.max(min,Math.round(Number(input.value)||min)));input.value=a[key];save();};l.appendChild(input);numbers.appendChild(l);});card.appendChild(numbers);
+      const numbers=element('div','row');[['interval','Пауза, мс (200–3000)',200,3000],['loops','Повторы (1–10)',1,10],['count','Отсчёт (1–30)',1,30]].forEach(([key,title,min,max])=>{const l=element('label','',title),input=element('input');input.type='number';input.min=min;input.max=max;input.value=a[key];input.onchange=()=>{a[key]=Math.min(max,Math.max(min,Math.round(Number(input.value)||min)));input.value=a[key];save();};l.appendChild(input);numbers.appendChild(l);});card.appendChild(numbers);
       card.appendChild(field('Итог после анимации',a.final,'Необязательно',v=>{a.final=v;save();}));const exp=element('button','','Экспорт анимации .bca');exp.onclick=()=>download({format:'botcontrol-animation',version:1,animation:a},'animation.bca');card.appendChild(exp);
     }
 

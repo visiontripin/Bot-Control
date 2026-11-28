@@ -84,11 +84,11 @@ PY
 
 echo "== 5/5 Version & Security Config Check =="
 GRADLE="$ROOT/android/app/build.gradle.kts"
-grep -q 'versionCode = 43' "$GRADLE"
-grep -q 'versionName = "2.2.0"' "$GRADLE"
+grep -q 'versionCode = 44' "$GRADLE"
+grep -q 'versionName = "2.2.1"' "$GRADLE"
 grep -q "APP_VERSION = '0.7.0'" "$ROOT/desktop-web/server.py"
 test -f "$ROOT/android/app/src/main/res/xml/network_security_config.xml"
-echo "✓ Version 2.2.0 (code 43) & Desktop v0.7.0 & networkSecurityConfig OK"
+echo "✓ Version 2.2.1 (code 44) & Desktop v0.7.0 & networkSecurityConfig OK"
 
 echo ""
 echo "✅ ALL RELEASE CHECKS PASSED"

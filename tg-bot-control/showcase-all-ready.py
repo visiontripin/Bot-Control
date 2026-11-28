@@ -236,12 +236,12 @@ def cmd_hidekb(msg):
 
 @bot.message_handler(commands=["anim"])
 def cmd_anim(msg):
-    play_animation(msg.chat.id, ANIM_ROCKET, delay=0.6, loops=1, mono=True, final="🛰 Орбита достигнута, {user}!")
+    play_animation(msg.chat.id, ANIM_ROCKET, delay=0.2, loops=1, mono=True, final="🛰 Орбита достигнута, {user}!")
 
 
 @bot.message_handler(commands=["progress"])
 def cmd_progress(msg):
-    play_animation(msg.chat.id, "progress", delay=0.5, text="Проверка систем BotControl", final="✅ Все модули в норме!")
+    play_animation(msg.chat.id, "progress", delay=0.2, text="Проверка систем BotControl", final="✅ Все модули в норме!")
 
 
 @bot.message_handler(commands=["countdown"])
@@ -251,12 +251,12 @@ def cmd_countdown(msg):
 
 @bot.message_handler(commands=["typewriter"])
 def cmd_typewriter(msg):
-    play_animation(msg.chat.id, "typewriter", delay=0.5, text="Локальный бот работает прямо на твоём телефоне!")
+    play_animation(msg.chat.id, "typewriter", delay=0.2, text="Локальный бот работает прямо на твоём телефоне!")
 
 
 @bot.message_handler(commands=["slot"])
 def cmd_slot(msg):
-    play_animation(msg.chat.id, "slot", delay=0.5, pack=SLOT_PRIZES)
+    play_animation(msg.chat.id, "slot", delay=0.2, pack=SLOT_PRIZES)
 
 
 @bot.message_handler(commands=["dice"])
@@ -355,7 +355,7 @@ def btn_joke(msg):
 
 @bot.message_handler(func=lambda m: m.text == "🎰 Слот")
 def btn_slot(msg):
-    play_animation(msg.chat.id, "slot", delay=0.5, pack=SLOT_PRIZES)
+    play_animation(msg.chat.id, "slot", delay=0.2, pack=SLOT_PRIZES)
 
 
 @bot.message_handler(func=lambda m: m.text == "🧮 Счётчик JS")
@@ -369,7 +369,7 @@ def btn_js(msg):
 
 @bot.message_handler(func=lambda m: m.text == "🚀 Ракета")
 def btn_rocket(msg):
-    play_animation(msg.chat.id, ANIM_ROCKET, delay=0.6, mono=True, final="🚀 Ракета выведена на орбиту!")
+    play_animation(msg.chat.id, ANIM_ROCKET, delay=0.2, mono=True, final="🚀 Ракета выведена на орбиту!")
 
 
 @bot.message_handler(func=lambda m: m.text == "🎯 Дартс")
@@ -441,16 +441,16 @@ def on_callback(call):
         bot.send_message(call.message.chat.id, ask_llm("Кратко расскажи о преимуществах локального Telegram-бота на телефоне."))
     elif call.data == "cb_prog":
         bot.answer_callback_query(call.id, "Прогресс-бар")
-        play_animation(call.message.chat.id, "progress", delay=0.5, text="Выполнение", final="✅ Готово!")
+        play_animation(call.message.chat.id, "progress", delay=0.2, text="Выполнение", final="✅ Готово!")
     elif call.data == "cb_spin":
         bot.answer_callback_query(call.id, "Спиннер")
-        play_animation(call.message.chat.id, "spinner", delay=0.5, text="Загрузка данных…", final="✨ Данные получены!")
+        play_animation(call.message.chat.id, "spinner", delay=0.2, text="Загрузка данных…", final="✨ Данные получены!")
     elif call.data == "cb_heart":
         bot.answer_callback_query(call.id, "Пульс")
-        play_animation(call.message.chat.id, "heart", delay=0.5, final="❤️ BotControl работает!")
+        play_animation(call.message.chat.id, "heart", delay=0.2, final="❤️ BotControl работает!")
     elif call.data == "cb_matrix":
         bot.answer_callback_query(call.id, "Матрица")
-        play_animation(call.message.chat.id, "matrix", delay=0.5, text="BOTCONTROL", final="🟩 Добро пожаловать в Матрицу!")
+        play_animation(call.message.chat.id, "matrix", delay=0.2, text="BOTCONTROL", final="🟩 Добро пожаловать в Матрицу!")
     elif call.data == "cb_tip":
         bot.answer_callback_query(call.id, "Совет дня")
         bot.send_message(call.message.chat.id, random.choice(TIPS))
@@ -459,7 +459,7 @@ def on_callback(call):
         bot.send_dice(call.message.chat.id, emoji="🎯")
     elif call.data == "cb_slot":
         bot.answer_callback_query(call.id, "Крутим барабан!")
-        play_animation(call.message.chat.id, "slot", delay=0.5, pack=SLOT_PRIZES)
+        play_animation(call.message.chat.id, "slot", delay=0.2, pack=SLOT_PRIZES)
     elif call.data == "cb_edit":
         bot.answer_callback_query(call.id, "Обновлено!")
         bot.edit_message_text("✏️ Текст этого сообщения изменён прямо на уровне 3!", call.message.chat.id, call.message.message_id, reply_markup=deep_keyboard())

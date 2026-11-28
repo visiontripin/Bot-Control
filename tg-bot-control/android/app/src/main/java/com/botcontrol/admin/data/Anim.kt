@@ -19,7 +19,7 @@ data class AnimSpec(
     /** Свои кадры (preset = "custom"). */
     val frames: List<String> = emptyList(),
     /** Пауза между кадрами, мс (ограничивается [Anim.MIN_INTERVAL]..[Anim.MAX_INTERVAL]). */
-    val intervalMs: Int = 700,
+    val intervalMs: Int = 200,
     /** Сколько раз прокрутить цикл кадров (для цикличных шаблонов и своих кадров). */
     val loops: Int = 1,
     /** Число для обратного отсчёта. */
@@ -34,9 +34,9 @@ data class AnimSpec(
 
 object Anim {
 
-    const val MIN_INTERVAL = 500
+    const val MIN_INTERVAL = 200
     const val MAX_INTERVAL = 3000
-    /** Потолок кадров: Telegram не любит частые правки (≈1 в секунду на чат). */
+    /** Потолок кадров: Telegram не любит частые правки (при 429 срабатывает автопауза). */
     const val MAX_FRAMES = 60
     /** Разделитель своих кадров в текстовом поле. */
     const val FRAME_SEP = "---"
@@ -46,23 +46,23 @@ object Anim {
         val title: String,
         val hint: String,
         val defaultText: String = "",
-        val defaultInterval: Int = 700,
+        val defaultInterval: Int = 200,
         val cyclic: Boolean = true,
         val mono: Boolean = false,
     )
 
     val PRESETS: List<Preset> = listOf(
-        Preset("spinner", "⠋ Спиннер", "Вращающийся индикатор рядом с подписью", "Загрузка", 600),
-        Preset("progress", "▰ Прогресс-бар", "Полоса 0→100 %", "Подготовка", 600, cyclic = false),
-        Preset("dots", "… Точки", "Подпись с бегущими точками", "Думаю", 600),
+        Preset("spinner", "⠋ Спиннер", "Вращающийся индикатор рядом с подписью", "Загрузка", 200),
+        Preset("progress", "▰ Прогресс-бар", "Полоса 0→100 %", "Подготовка", 200, cyclic = false),
+        Preset("dots", "… Точки", "Подпись с бегущими точками", "Думаю", 200),
         Preset("countdown", "⏳ Отсчёт", "Обратный отсчёт N…1, затем итог", "Старт через", 1000, cyclic = false),
-        Preset("typewriter", "⌨️ Печатная машинка", "Текст появляется по буквам", "Сообщение от системы…", 500, cyclic = false),
-        Preset("matrix", "🟩 Матрица", "Цифровой дождь (моноширинный)", "", 600, mono = true),
-        Preset("slot", "🎰 Слот-машина", "Барабаны крутятся, итог — из набора или текста", "", 500, cyclic = false),
-        Preset("moon", "🌕 Фазы луны", "Луна сменяет фазы", "", 600),
-        Preset("clock", "🕐 Часы", "Стрелка обходит циферблат", "Ждём", 600),
-        Preset("heart", "❤️ Сердце", "Сердце переливается цветами", "", 600),
-        Preset("custom", "🎞 Свои кадры", "ASCII-арт / флипбук: кадры через строку $FRAME_SEP", "", 800, mono = true),
+        Preset("typewriter", "⌨️ Печатная машинка", "Текст появляется по буквам", "Сообщение от системы…", 200, cyclic = false),
+        Preset("matrix", "🟩 Матрица", "Цифровой дождь (моноширинный)", "", 200, mono = true),
+        Preset("slot", "🎰 Слот-машина", "Барабаны крутятся, итог — из набора или текста", "", 200, cyclic = false),
+        Preset("moon", "🌕 Фазы луны", "Луна сменяет фазы", "", 200),
+        Preset("clock", "🕐 Часы", "Стрелка обходит циферблат", "Ждём", 200),
+        Preset("heart", "❤️ Сердце", "Сердце переливается цветами", "", 200),
+        Preset("custom", "🎞 Свои кадры", "ASCII-арт / флипбук: кадры через строку $FRAME_SEP", "", 200, mono = true),
     )
 
     fun preset(id: String): Preset = PRESETS.firstOrNull { it.id == id } ?: PRESETS.first()
@@ -117,7 +117,7 @@ object Anim {
             preset = kv["preset"].orEmpty().ifBlank { "spinner" },
             text = unesc(kv["text"].orEmpty()),
             frames = splitFrames(body),
-            intervalMs = kv["interval"]?.toIntOrNull() ?: 700,
+            intervalMs = kv["interval"]?.toIntOrNull() ?: 200,
             loops = kv["loops"]?.toIntOrNull() ?: 1,
             count = kv["count"]?.toIntOrNull() ?: 5,
             finalText = unesc(kv["final"].orEmpty()),

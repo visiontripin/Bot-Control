@@ -247,10 +247,10 @@ def _parse_animation_call(call: ast.Call, constants: dict[str, str]) -> dict:
     preset = _str_val(_kw(call, 'preset'), constants) or 'custom'
     text = _str_val(_kw(call, 'text'), constants) or ''
     final_t = _str_val(call.args[3] if len(call.args) > 3 else _kw(call, 'final'), constants) or ''
-    interval_sec = 0.7
+    interval_sec = 0.2
     if len(call.args) > 2 and isinstance(call.args[2], ast.Constant) and isinstance(call.args[2].value, (int, float)):
         interval_sec = float(call.args[2].value)
-    interval = max(500, min(3000, int(round(interval_sec * 1000))))
+    interval = max(200, min(3000, int(round(interval_sec * 1000))))
     loops = 1
     loops_node = _kw(call, 'loops')
     if isinstance(loops_node, ast.Constant) and isinstance(loops_node.value, int):
@@ -617,7 +617,7 @@ def export_android_py(bot: dict) -> str:
         if sc.get('animation'):
             a = sc['animation']
             return [
-                f'    play_animation({var_name}.chat.id, [], {a.get("interval", 700) / 1000:.1f}, '
+                f'    play_animation({var_name}.chat.id, [], {a.get("interval", 200) / 1000:.1f}, '
                 f'{_py_str(a.get("final", ""))}, preset={_py_str(a.get("preset", "spinner"))}, '
                 f'text={_py_str(a.get("text", ""))}, loops={int(a.get("loops", 1))})'
             ]

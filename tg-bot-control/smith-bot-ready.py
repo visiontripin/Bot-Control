@@ -58,7 +58,7 @@ payload = {
 
 
 # ---------- анимация: одно сообщение правится кадр за кадром ----------
-def play_animation(chat_id, frames, delay=0.7, final=None, reply_markup=None,
+def play_animation(chat_id, frames, delay=0.2, final=None, reply_markup=None,
                    message_id=None, loops=1, pack=None, mono=False, user="", **kw):
     """preset= / text= читает BotControl; здесь кадры уже готовым списком."""
     def fmt(s):
@@ -102,7 +102,7 @@ ANIM_START = [
 @bot.message_handler(commands=["start"])
 def cmd_start(msg):
     play_animation(
-        msg.chat.id, ANIM_START, 0.8,
+        msg.chat.id, ANIM_START, 0.2,
         "Симуляция активирована, {user}. 👋\nНажми «Запуск», чтобы включить напоминания.",
         mono=True, reply_markup=kb_start(), user=msg.from_user.first_name or "",
     )

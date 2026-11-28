@@ -17,7 +17,7 @@ import com.botcontrol.admin.data.PySource.PyExpr
  *    → действие кнопки: текст, случайное из набора, вкл/выкл напоминаний
  *    (`bot_running = True/False`), правка сообщения, всплывашка;
  *  • клавиатура чата (ReplyKeyboardMarkup / KeyboardButton);
- *  • анимации правкой сообщения: помощник `play_animation(chat, КАДРЫ, 0.5,
+ *  • анимации правкой сообщения: помощник `play_animation(chat, КАДРЫ, 0.2,
  *    "итог")` или цикл `for кадр in КАДРЫ: … edit_message_text(кадр …)` с
  *    `time.sleep(N)` → действие «Анимация»; `send_dice(…, emoji="🎯")` → «Кубик»;
  *  • наборы ответов (списки строк) и расписание с зонами дней недели
@@ -1504,7 +1504,7 @@ private class Parser(
     }
 
     /**
-     * play_animation(chat_id, FRAMES, 0.5, "итог", reply_markup=kb()) или с
+     * play_animation(chat_id, FRAMES, 0.2, "итог", reply_markup=kb()) или с
      * ключами frames= / delay= / interval= / final= / preset= / text= / loops=.
      * Вместо кадров можно имя шаблона строкой: "spinner", "progress", …
      */
@@ -1536,8 +1536,8 @@ private class Parser(
         }
         if (frames.isNullOrEmpty() && preset == null) return null
         val base = Anim.preset(preset ?: "custom")
-        if (delay != null && (delay < 0.5 || delay > 3.0)) {
-            warnings.add("ℹ️ Анимация: пауза $delay с скорректирована в диапазон 0.5–3.0 с")
+        if (delay != null && (delay < 0.2 || delay > 3.0)) {
+            warnings.add("ℹ️ Анимация: пауза $delay с скорректирована в диапазон 0.2–3.0 с")
         }
         if (loopsRaw < 1 || loopsRaw > 10) {
             warnings.add("ℹ️ Анимация: повторов $loopsRaw ограничено до диапазона 1–10")
@@ -1567,7 +1567,7 @@ private class Parser(
     /**
      * Цикл прямо в обработчике:
      *   m = bot.send_message(chat, FRAMES[0])
-     *   for frame in FRAMES[1:]: time.sleep(0.5); bot.edit_message_text(frame, chat, m.message_id)
+     *   for frame in FRAMES[1:]: time.sleep(0.2); bot.edit_message_text(frame, chat, m.message_id)
      *   bot.edit_message_text("итог", chat, m.message_id, reply_markup=kb())
      */
     private fun inlineAnim(f: PySource.PyFunc, ranges: List<IntRange>, evs: List<Ev>): Ev.Anim? {
@@ -1593,7 +1593,7 @@ private class Parser(
             val spec = AnimSpec(
                 preset = "custom",
                 frames = frames.map { normalizeText(it) },
-                intervalMs = ((delay ?: 0.7) * 1000).toInt().coerceIn(Anim.MIN_INTERVAL, Anim.MAX_INTERVAL),
+                intervalMs = ((delay ?: 0.2) * 1000).toInt().coerceIn(Anim.MIN_INTERVAL, Anim.MAX_INTERVAL),
                 finalText = final?.let { normalizeText(it) }.orEmpty(),
                 mono = frames.any { '\n' in it } && frames.none { Anim.photoSrc(it) != null },
             )

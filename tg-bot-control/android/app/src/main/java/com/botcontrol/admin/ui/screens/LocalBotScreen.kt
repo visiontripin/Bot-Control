@@ -315,7 +315,7 @@ fun LocalBotScreen(
         var animSpec by remember {
             mutableStateOf(
                 if (initial?.actionType == "anim") com.botcontrol.admin.data.Anim.decode(initial?.script.orEmpty())
-                else com.botcontrol.admin.data.AnimSpec(preset = "progress", text = "Подготовка", intervalMs = 600)
+                else com.botcontrol.admin.data.AnimSpec(preset = "progress", text = "Подготовка", intervalMs = 200)
             )
         }
         var dice by remember {

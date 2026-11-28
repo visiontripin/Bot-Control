@@ -131,7 +131,7 @@ class NewFeaturesTests(unittest.TestCase):
 
 class AnimationTests(unittest.TestCase):
     def spec(self, preset):
-        return {'preset': preset, 'text': 'Тест {user}', 'interval': 500, 'loops': 1, 'count': 3, 'final': 'Готово', 'frames': 'Один\n---\nДва'}
+        return {'preset': preset, 'text': 'Тест {user}', 'interval': 200, 'loops': 1, 'count': 3, 'final': 'Готово', 'frames': 'Один\n---\nДва'}
 
     def test_all_android_text_presets(self):
         for preset in PRESETS:
@@ -146,9 +146,20 @@ class AnimationTests(unittest.TestCase):
         self.assertEqual(frames(self.spec('countdown'), 'Ира')[0], 'Тест Ира\n\n⏳ 3')
 
     def test_invalid_animation(self):
-        for patch in ({'preset': 'unknown'}, {'interval': 20}, {'loops': True}, {'preset':'custom','frames':''}):
+        for patch in ({'preset': 'unknown'}, {'interval': 20}, {'interval': 199}, {'loops': True}, {'preset':'custom','frames':''}):
             spec = self.spec('spinner'); spec.update(patch)
             with self.assertRaises(ValueError): validate_animation(spec)
+
+    def test_default_interval_is_200(self):
+        validate_animation({'preset': 'spinner', 'text': 'Ок'})
+        waited = []
+        class Stop:
+            def is_set(self): return False
+            def wait(self, timeout): waited.append(timeout); return False
+        runtime = Runtime(lambda token, method, payload: {'message_id': 77})
+        runtime.animation_slots.acquire()
+        runtime.animate('123:abc', 42, {'preset': 'custom', 'frames': 'А\n---\nБ', 'final': ''}, 'Ира', Stop())
+        self.assertEqual(waited, [0.2])
 
     def test_send_and_edit_single_message(self):
         requests = []
@@ -512,7 +523,7 @@ class RateLimit429Tests(unittest.TestCase):
 
         r = Runtime(request)
         r.animation_slots.acquire()
-        spec = {'preset': 'custom', 'text': 'x', 'interval': 500, 'loops': 1, 'count': 1, 'final': 'Финал', 'frames': 'Один\n---\nДва'}
+        spec = {'preset': 'custom', 'text': 'x', 'interval': 200, 'loops': 1, 'count': 1, 'final': 'Финал', 'frames': 'Один\n---\nДва'}
         waits = []
 
         class Stop:
@@ -643,6 +654,15 @@ class Stage5ParityTests(unittest.TestCase):
         self.assertNotIn('123:ABC', py_out)
         reimported = import_android_py(py_out)
         compile_bot_full(reimported['bot'])
+
+        anim_src = (
+            '@bot.message_handler(commands=["spin"])\n'
+            'def cmd_spin(msg):\n'
+            '    play_animation(msg.chat.id, ["a", "b"])\n'
+        )
+        anim_bot = import_android_py(anim_src)['bot']
+        self.assertEqual(anim_bot['scenarios'][0]['animation']['interval'], 200)
+        self.assertIn('0.2', export_android_py(anim_bot))
 
     def test_disk_store_backup_rotation_and_multibot(self):
         tmp = Path(tempfile.mkdtemp())

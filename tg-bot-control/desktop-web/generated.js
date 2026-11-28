@@ -11,7 +11,7 @@ const GENERATED_PROMPT = `Ты проектировщик Telegram-ботов д
 - Варианты действия (в одном сценарии — только один тип):
   1) Обычный текст ("text":"...")
   2) Случайный ответ: "replies":["Первый","Второй"] и "text":"" (1–500 вариантов)
-  3) Анимация: "animation":{"preset":"spinner","text":"Загрузка","interval":700,"loops":1,"count":5,"final":"Готово","frames":""} и "text":"" (preset: spinner, progress, dots, countdown, typewriter, matrix, slot, moon, clock, heart, custom)
+  3) Анимация: "animation":{"preset":"spinner","text":"Загрузка","interval":200,"loops":1,"count":5,"final":"Готово","frames":""} и "text":"" (preset: spinner, progress, dots, countdown, typewriter, matrix, slot, moon, clock, heart, custom)
   4) Кубик: "diceEmoji":"🎲" (один из 🎲 🎯 🏀 ⚽ 🎳 🎰) и "text":""
   5) Медиа по file_id или URL: "media":{"type":"photo","ref":"AgAC..."} (type: photo, sticker, animation, document, video, voice, audio), подпись в "text".
 - Ссылки под сообщением: "links":[{"label":"Сайт","url":"https://example.com"}], максимум 3 (только http/https без логина/пароля).

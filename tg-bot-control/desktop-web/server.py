@@ -893,7 +893,7 @@ class Runtime:
             if not sent:
                 return
             for index, frame in enumerate(sequence[1:], start=1):
-                if stop.wait(spec.get('interval', 700) / 1000):
+                if stop.wait(spec.get('interval', 200) / 1000):
                     break
                 edit = {'chat_id': chat_id, 'message_id': sent['message_id'], 'text': frame}
                 if markup and 'inline_keyboard' in markup and index == len(sequence) - 1:

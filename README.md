@@ -101,8 +101,8 @@ Android, `botcontrol-windows.yml` — Windows, `botcontrol-attach.yml` —
 Android SDK 35; для `desktop-web/` достаточно Python 3.9+.
 
 - **Текущая версия кода Android (ветка разработки / CI-артефакт):**
-  **v2.2.0 (versionCode 43)** (выполнены все 5 этапов из
-  [`ДОРОЖНАЯ-КАРТА-TELEGRAM.md`](tg-bot-control/ДОРОЖНАЯ-КАРТА-TELEGRAM.md)).
+  **v2.2.1 (versionCode 44)** (выполнены все 5 этапов из
+  [`ДОРОЖНАЯ-КАРТА-TELEGRAM.md`](tg-bot-control/ДОРОЖНАЯ-КАРТА-TELEGRAM.md) + стандартный шаг анимации `0.2 с`).
 - **Версия локального веб-редактора / Windows (`desktop-web/`):** **0.7.0**
   (паритет правил, regex, HTML/MarkdownV2, медиа, кубик, callback inline-меню,
   FSM, мультибот на диске и полный импорт/экспорт Android `.py`).

@@ -167,7 +167,7 @@ private fun MenuButtonDialog(
     var submenu by remember { mutableStateOf(initial.submenu) }
     var animSpec by remember {
         mutableStateOf(if (initial.action == "anim") Anim.decode(initial.script)
-            else AnimSpec(preset = "spinner", text = "Загрузка", intervalMs = 600))
+            else AnimSpec(preset = "spinner", text = "Загрузка", intervalMs = 200))
     }
     var dice by remember { mutableStateOf(if (initial.action == "dice") initial.text.ifBlank { "🎲" } else "🎲") }
 

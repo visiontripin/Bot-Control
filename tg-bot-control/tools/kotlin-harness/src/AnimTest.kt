@@ -18,7 +18,8 @@ fun main() {
     }
     val big = AnimSpec(preset = "spinner", loops = 10, text = "x")
     check("лимит кадров при 10 циклах (${Anim.frames(big).size})", Anim.frames(big).size == Anim.MAX_FRAMES)
-    check("интервал снизу 500", Anim.interval(AnimSpec(intervalMs = 100)) == 500L)
+    check("шаг по умолчанию 200", AnimSpec().intervalMs == 200 && Anim.decode("").intervalMs == 200)
+    check("интервал снизу 200", Anim.interval(AnimSpec(intervalMs = 100)) == 200L)
     check("интервал сверху 3000", Anim.interval(AnimSpec(intervalMs = 99999)) == 3000L)
     val spec = AnimSpec(preset = "custom", text = "a\nb\\c", frames = listOf("кадр 1\nстрока", "кадр=2", "  /\\_/\\"),
         intervalMs = 800, loops = 3, count = 7, finalText = "итог\nдве строки", packId = "pack_x", mono = true)

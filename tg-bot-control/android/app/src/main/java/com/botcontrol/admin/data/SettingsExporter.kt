@@ -310,7 +310,7 @@ object SettingsExporter {
         if (usesAnim) {
             sb.appendLine("# ---------- анимация: одно сообщение правится кадр за кадром ----------")
             listOf(
-                "def play_animation(chat_id, frames, delay=0.7, final=None, reply_markup=None,",
+                "def play_animation(chat_id, frames, delay=0.2, final=None, reply_markup=None,",
                 "                   message_id=None, loops=1, pack=None, **kw):",
                 "    \"\"\"Одно сообщение правится кадр за кадром. preset=/text=/mono= читает BotControl.",
                 "    Кадр «photo: ссылка\\nподпись» — картинка (editMessageMedia), без photo: — только подпись.\"\"\"",

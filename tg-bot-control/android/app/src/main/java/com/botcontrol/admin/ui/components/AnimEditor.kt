@@ -133,7 +133,7 @@ fun AnimEditor(
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             DropdownField(
                 value = spec.intervalMs.coerceIn(Anim.MIN_INTERVAL, Anim.MAX_INTERVAL),
-                options = (listOf(500, 600, 700, 800, 1000, 1500, 2000, 3000) + spec.intervalMs)
+                options = (listOf(200, 300, 400, 500, 600, 700, 800, 1000, 1500, 2000, 3000) + spec.intervalMs)
                     .filter { it in Anim.MIN_INTERVAL..Anim.MAX_INTERVAL }.distinct().sorted(),
                 label = "Шаг",
                 display = { "%.1f с".format(it / 1000.0) },
